@@ -1,9 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.Security;
-using System.Web.SessionState;
+using System.Diagnostics;
+using TrainingDepartment.Data;
 
 namespace TrainingDepartment
 {
@@ -11,6 +8,16 @@ namespace TrainingDepartment
     {
         protected void Application_Start(object sender, EventArgs e)
         {
+            try
+            {
+                DbInitializer.EnsureCreated();
+            }
+            catch (Exception ex)
+            {
+                // The login page reads LastError and shows a helpful database message.
+                DbInitializer.RecordError(ex);
+                Trace.TraceError("TrainingDepartment database initialisation failed: " + ex);
+            }
         }
     }
 }

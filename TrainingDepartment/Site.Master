@@ -1,0 +1,105 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="TrainingDepartment.SiteMaster" %>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%: Page.Title %> | Seri Harmoni Training</title>
+    <link href="<%= ResolveUrl("~/Content/bootstrap.min.css") %>" rel="stylesheet" />
+    <link href="<%= ResolveUrl("~/Content/bootstrap-icons.min.css") %>" rel="stylesheet" />
+    <link href="<%= ResolveUrl("~/Content/site.css") %>" rel="stylesheet" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body class="app-body">
+    <form id="form1" runat="server">
+        <div class="app-shell">
+            <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+            <aside class="sidebar" id="appSidebar" aria-label="Main navigation">
+                <a class="brand" href="<%= ResolveUrl("~/Dashboard.aspx") %>">
+                    <span class="brand-mark"><i class="bi bi-buildings"></i></span>
+                    <span class="brand-text">
+                        <strong>Seri Harmoni</strong>
+                        <small>Training Department</small>
+                    </span>
+                </a>
+
+                <nav class="side-nav">
+                    <p class="side-label">Workspace</p>
+                    <a id="NavDashboard" runat="server" class="side-link" href="~/Dashboard.aspx">
+                        <i class="bi bi-grid-1x2"></i><span>Dashboard</span>
+                    </a>
+
+                    <p class="side-label">Department flow</p>
+                    <span class="side-link is-disabled" title="Owned by another team member">
+                        <i class="bi bi-journal-bookmark"></i><span>Training Courses</span><em class="side-tag">Team</em>
+                    </span>
+                    <span class="side-link is-disabled" title="Owned by another team member">
+                        <i class="bi bi-calendar3"></i><span>Training Sessions</span><em class="side-tag">Team</em>
+                    </span>
+                    <a id="NavParticipants" runat="server" class="side-link" href="~/Participants.aspx">
+                        <i class="bi bi-people"></i><span>Participant Records</span><em class="side-tag side-tag-active" title="Your module: Participant Record Management">Mine</em>
+                    </a>
+                    <span class="side-link is-disabled" title="Owned by another team member">
+                        <i class="bi bi-clipboard2-check"></i><span>Attendance Records</span><em class="side-tag">Team</em>
+                    </span>
+                </nav>
+
+                <div class="side-focus">
+                    <span class="side-focus-icon"><i class="bi bi-calculator"></i></span>
+                    <p class="side-focus-title">Fee &amp; payment analysis</p>
+                    <p class="side-focus-text">Early-bird 10% and corporate 5% discounts are calculated live and stored with every record.</p>
+                </div>
+
+                <p class="side-foot">Scope 13 &middot; Training Department</p>
+            </aside>
+
+            <div class="app-main">
+                <header class="topbar">
+                    <div class="topbar-left">
+                        <button type="button" class="menu-toggle d-lg-none" id="sidebarToggle" aria-label="Open navigation" aria-controls="appSidebar" aria-expanded="false">
+                            <i class="bi bi-list"></i>
+                        </button>
+                        <div class="topbar-title">
+                            <span class="topbar-eyebrow">Training Department</span>
+                            <strong><%: Page.Title %></strong>
+                        </div>
+                    </div>
+
+                    <div class="topbar-right">
+                        <div class="user-chip">
+                            <span class="user-avatar"><asp:Literal ID="LitUserInitials" runat="server" /></span>
+                            <span class="user-meta">
+                                <strong><asp:Literal ID="LitUserName" runat="server" /></strong>
+                                <small><asp:Literal ID="LitUserRole" runat="server" /></small>
+                            </span>
+                        </div>
+                        <a class="btn-logout" href="<%= ResolveUrl("~/Logout.aspx") %>" title="Sign out">
+                            <i class="bi bi-box-arrow-right"></i><span class="d-none d-sm-inline">Sign out</span>
+                        </a>
+                    </div>
+                </header>
+
+                <main class="page-content">
+                    <asp:Panel ID="PnlFlash" runat="server" Visible="false" CssClass="flash alert alert-dismissible fade show" role="alert">
+                        <i id="FlashIcon" runat="server" class="bi bi-info-circle-fill flash-icon"></i>
+                        <asp:Literal ID="LitFlash" runat="server" Mode="Encode" />
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </asp:Panel>
+
+                    <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+                </main>
+
+                <footer class="app-footer">
+                    <span>Seri Harmoni Convention and Leisure Centre Sdn. Bhd.</span>
+                    <span>Participant Record Management &middot; Scope 13</span>
+                </footer>
+            </div>
+        </div>
+
+        <script src="<%= ResolveUrl("~/Scripts/bootstrap.bundle.min.js") %>"></script>
+        <script src="<%= ResolveUrl("~/Scripts/site.js") %>"></script>
+        <asp:ContentPlaceHolder ID="ScriptsContent" runat="server" />
+    </form>
+</body>
+</html>
