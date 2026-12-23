@@ -31,17 +31,17 @@
                     </a>
 
                     <p class="side-label">Department flow</p>
-                    <span class="side-link is-disabled" title="Owned by another team member">
-                        <i class="bi bi-journal-bookmark"></i><span>Training Courses</span><em class="side-tag">Team</em>
+                    <span class="side-link is-disabled" title="Training Course Management by Arish">
+                        <i class="bi bi-journal-bookmark"></i><span>Training Courses</span><em class="side-tag">Arish</em>
                     </span>
-                    <span class="side-link is-disabled" title="Owned by another team member">
-                        <i class="bi bi-calendar3"></i><span>Training Sessions</span><em class="side-tag">Team</em>
+                    <span class="side-link is-disabled" title="Training Session Management by Hakim">
+                        <i class="bi bi-calendar3"></i><span>Training Sessions</span><em class="side-tag">Hakim</em>
                     </span>
                     <a id="NavParticipants" runat="server" class="side-link" href="~/Participants.aspx">
-                        <i class="bi bi-people"></i><span>Participant Records</span><em class="side-tag" title="Participant Record Management by another team member">Team</em>
+                        <i class="bi bi-people"></i><span>Participant Records</span><em class="side-tag" title="Participant Record Management by Azfar">Azfar</em>
                     </a>
                     <a id="NavAttendance" runat="server" class="side-link" href="~/Attendance.aspx">
-                        <i class="bi bi-clipboard2-check"></i><span>Attendance Records</span><em class="side-tag side-tag-active" title="Your module: Attendance Record Management">Mine</em>
+                        <i class="bi bi-clipboard2-check"></i><span>Attendance Records</span><em class="side-tag side-tag-active" title="Attendance Record Management by Umar">Umar</em>
                     </a>
                 </nav>
 
