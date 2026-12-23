@@ -8,8 +8,19 @@ namespace TrainingDepartment
 {
     public partial class SiteMaster : System.Web.UI.MasterPage
     {
+        /// <summary>Contextual text for the sidebar focus card.</summary>
+        protected string SideFocusTitle { get; private set; }
+        protected string SideFocusText { get; private set; }
+
+        /// <summary>Name of the module shown in the page footer.</summary>
+        protected string FooterModuleText { get; private set; }
+
         protected void Page_Load(object sender, EventArgs e)
         {
+            SideFocusTitle = "Fee & payment analysis";
+            SideFocusText = "Early-bird 10% and corporate 5% discounts are calculated live and stored with every record.";
+            FooterModuleText = "Participant Record Management";
+
             if (Session == null || Session["UserID"] == null)
             {
                 Response.Redirect("~/Login.aspx", true);
@@ -31,6 +42,7 @@ namespace TrainingDepartment
         {
             string file = Path.GetFileName(Request.AppRelativeCurrentExecutionFilePath ?? string.Empty).ToLowerInvariant();
             bool dashboardActive = file == "dashboard.aspx" || file == "index.aspx";
+            bool sessionsActive = file == "sessions.aspx" || file == "sessionform.aspx";
             bool participantsActive = file == "participants.aspx"
                 || file == "participantform.aspx"
                 || file == "participantdetails.aspx";
@@ -40,34 +52,38 @@ namespace TrainingDepartment
                 || file == "attendanceanalysis.aspx";
 
             NavDashboard.Attributes["class"] = "side-link" + (dashboardActive ? " is-active" : string.Empty);
+            NavSessions.Attributes["class"] = "side-link" + (sessionsActive ? " is-active" : string.Empty);
             NavParticipants.Attributes["class"] = "side-link" + (participantsActive ? " is-active" : string.Empty);
             NavAttendance.Attributes["class"] = "side-link" + (attendanceActive ? " is-active" : string.Empty);
 
-            if (dashboardActive)
-            {
-                NavDashboard.Attributes["aria-current"] = "page";
-            }
-            else
-            {
-                NavDashboard.Attributes.Remove("aria-current");
-            }
+            SetCurrentPage(NavDashboard, dashboardActive);
+            SetCurrentPage(NavSessions, sessionsActive);
+            SetCurrentPage(NavParticipants, participantsActive);
+            SetCurrentPage(NavAttendance, attendanceActive);
 
-            if (participantsActive)
+            if (sessionsActive)
             {
-                NavParticipants.Attributes["aria-current"] = "page";
+                SideFocusTitle = "Fill-rate analysis";
+                SideFocusText = "Fill rate = active participants \u00F7 capacity \u00D7 100, recalculated live from participant records and updated after every session save or delete.";
+                FooterModuleText = "Training Session Management";
             }
-            else
+            else if (attendanceActive)
             {
-                NavParticipants.Attributes.Remove("aria-current");
+                SideFocusTitle = "Attendance percentage analysis";
+                SideFocusText = "Attendance rate = Present \u00F7 (Present + Absent + Excused) \u00D7 100. Pending records are excluded until decided, so standing stays accurate.";
+                FooterModuleText = "Attendance Record Management";
             }
+        }
 
-            if (attendanceActive)
+        private static void SetCurrentPage(System.Web.UI.HtmlControls.HtmlAnchor link, bool active)
+        {
+            if (active)
             {
-                NavAttendance.Attributes["aria-current"] = "page";
+                link.Attributes["aria-current"] = "page";
             }
             else
             {
-                NavAttendance.Attributes.Remove("aria-current");
+                link.Attributes.Remove("aria-current");
             }
         }
 

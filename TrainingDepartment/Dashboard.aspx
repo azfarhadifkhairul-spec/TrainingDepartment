@@ -137,7 +137,7 @@
                         <h2 class="panel-title">Upcoming sessions</h2>
                         <p class="panel-subtitle">Upcoming open sessions with live seat utilisation.</p>
                     </div>
-                    <span class="badge-soft badge-brand">Open</span>
+                    <a class="panel-link" href="<%= ResolveUrl("~/Sessions.aspx") %>">Manage sessions <i class="bi bi-arrow-right"></i></a>
                 </div>
                 <div class="panel-body panel-body-sessions">
                     <asp:Repeater ID="RptSessions" runat="server">

@@ -3,9 +3,10 @@
    Training Department - Shared Database Script
    ----------------------------------------------------------------------------
    Scope 13 : Training Department
-   Module   : Participant Record Management (complete)
-   Shared   : Staff login, training courses, training sessions and the
-              attendance table needed for integration with the other modules.
+   Modules  : Training Session Management (Module 2 - complete)
+              Participant Record Management (Module 3 - complete)
+   Shared   : Staff login, training courses and the attendance table needed
+              for integration with the other modules.
 
    The application runs this script automatically on first start when the
    database does not exist yet. It can also be run manually against an empty

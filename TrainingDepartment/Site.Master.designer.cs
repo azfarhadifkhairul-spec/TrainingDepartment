@@ -12,6 +12,7 @@ namespace TrainingDepartment
     {
         protected global::System.Web.UI.HtmlControls.HtmlForm form1;
         protected global::System.Web.UI.HtmlControls.HtmlAnchor NavDashboard;
+        protected global::System.Web.UI.HtmlControls.HtmlAnchor NavSessions;
         protected global::System.Web.UI.HtmlControls.HtmlAnchor NavParticipants;
         protected global::System.Web.UI.HtmlControls.HtmlAnchor NavAttendance;
         protected global::System.Web.UI.WebControls.Literal LitUserInitials;

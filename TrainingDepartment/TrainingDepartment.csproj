@@ -93,7 +93,10 @@
     <Content Include="Scripts\attendance-form.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />
     <Content Include="Scripts\participant-form.js" />
+    <Content Include="Scripts\session-form.js" />
     <Content Include="Scripts\site.js" />
+    <Content Include="SessionForm.aspx" />
+    <Content Include="Sessions.aspx" />
     <Content Include="Site.Master" />
     <Content Include="Web.config" />
   </ItemGroup>
@@ -127,6 +130,7 @@
       <DependentUpon>AttendanceForm.aspx</DependentUpon>
     </Compile>
     <Compile Include="Data\AttendanceRepository.cs" />
+    <Compile Include="Data\CourseRepository.cs" />
     <Compile Include="Data\Database.cs" />
     <Compile Include="Data\DbInitializer.cs" />
     <Compile Include="Data\ParticipantRepository.cs" />
@@ -170,11 +174,15 @@
     <Compile Include="Models\AttendanceParticipantOption.cs" />
     <Compile Include="Models\AttendanceRecord.cs" />
     <Compile Include="Models\AttendanceSummary.cs" />
+    <Compile Include="Models\CourseOption.cs" />
     <Compile Include="Models\DashboardStats.cs" />
     <Compile Include="Models\FeeQuote.cs" />
+    <Compile Include="Models\FillRateResult.cs" />
     <Compile Include="Models\Participant.cs" />
     <Compile Include="Models\ParticipantFilter.cs" />
     <Compile Include="Models\SessionAttendanceRow.cs" />
+    <Compile Include="Models\SessionFilter.cs" />
+    <Compile Include="Models\SessionLinkCounts.cs" />
     <Compile Include="Models\TrainingSession.cs" />
     <Compile Include="ParticipantDetails.aspx.cs">
       <DependentUpon>ParticipantDetails.aspx</DependentUpon>
@@ -201,7 +209,23 @@
     <Compile Include="Services\AttendanceCalculator.cs" />
     <Compile Include="Services\DomainRules.cs" />
     <Compile Include="Services\FeeCalculator.cs" />
+    <Compile Include="Services\FillRateCalculator.cs" />
     <Compile Include="Services\PasswordHasher.cs" />
+    <Compile Include="Services\SessionRules.cs" />
+    <Compile Include="SessionForm.aspx.cs">
+      <DependentUpon>SessionForm.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SessionForm.aspx.designer.cs">
+      <DependentUpon>SessionForm.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Sessions.aspx.cs">
+      <DependentUpon>Sessions.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Sessions.aspx.designer.cs">
+      <DependentUpon>Sessions.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Site.Master.cs">
       <DependentUpon>Site.Master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>

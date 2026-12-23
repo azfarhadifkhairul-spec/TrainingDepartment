@@ -34,21 +34,21 @@
                     <span class="side-link is-disabled" title="Training Course Management by Arish">
                         <i class="bi bi-journal-bookmark"></i><span>Training Courses</span><em class="side-tag">Arish</em>
                     </span>
-                    <span class="side-link is-disabled" title="Training Session Management by Hakim">
-                        <i class="bi bi-calendar3"></i><span>Training Sessions</span><em class="side-tag">Hakim</em>
-                    </span>
+                    <a id="NavSessions" runat="server" class="side-link" href="~/Sessions.aspx">
+                        <i class="bi bi-calendar3"></i><span>Training Sessions</span><em class="side-tag side-tag-active" title="Training Session Management by Hakim">Hakim</em>
+                    </a>
                     <a id="NavParticipants" runat="server" class="side-link" href="~/Participants.aspx">
                         <i class="bi bi-people"></i><span>Participant Records</span><em class="side-tag" title="Participant Record Management by Azfar">Azfar</em>
                     </a>
                     <a id="NavAttendance" runat="server" class="side-link" href="~/Attendance.aspx">
-                        <i class="bi bi-clipboard2-check"></i><span>Attendance Records</span><em class="side-tag side-tag-active" title="Attendance Record Management by Umar">Umar</em>
+                        <i class="bi bi-clipboard2-check"></i><span>Attendance Records</span><em class="side-tag" title="Attendance Record Management by Umar">Umar</em>
                     </a>
                 </nav>
 
                 <div class="side-focus">
-                    <span class="side-focus-icon"><i class="bi bi-graph-up-arrow"></i></span>
-                    <p class="side-focus-title">Attendance percentage analysis</p>
-                    <p class="side-focus-text">Attendance rate = Present &divide; (Present + Absent + Excused) &times; 100. Pending records are excluded until decided, so standing stays accurate.</p>
+                    <span class="side-focus-icon"><i class="bi bi-calculator"></i></span>
+                    <p class="side-focus-title"><%: SideFocusTitle %></p>
+                    <p class="side-focus-text"><%: SideFocusText %></p>
                 </div>
 
                 <p class="side-foot">Scope 13 &middot; Training Department</p>
@@ -92,7 +92,7 @@
 
                 <footer class="app-footer">
                     <span>Seri Harmoni Convention and Leisure Centre Sdn. Bhd.</span>
-                    <span>Attendance Record Management &middot; Scope 13</span>
+                    <span><%: FooterModuleText %> &middot; Scope 13</span>
                 </footer>
             </div>
         </div>
