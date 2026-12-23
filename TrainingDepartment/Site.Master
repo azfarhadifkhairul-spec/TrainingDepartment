@@ -38,17 +38,17 @@
                         <i class="bi bi-calendar3"></i><span>Training Sessions</span><em class="side-tag">Team</em>
                     </span>
                     <a id="NavParticipants" runat="server" class="side-link" href="~/Participants.aspx">
-                        <i class="bi bi-people"></i><span>Participant Records</span><em class="side-tag side-tag-active" title="Your module: Participant Record Management">Mine</em>
+                        <i class="bi bi-people"></i><span>Participant Records</span><em class="side-tag" title="Participant Record Management by another team member">Team</em>
                     </a>
-                    <span class="side-link is-disabled" title="Owned by another team member">
-                        <i class="bi bi-clipboard2-check"></i><span>Attendance Records</span><em class="side-tag">Team</em>
-                    </span>
+                    <a id="NavAttendance" runat="server" class="side-link" href="~/Attendance.aspx">
+                        <i class="bi bi-clipboard2-check"></i><span>Attendance Records</span><em class="side-tag side-tag-active" title="Your module: Attendance Record Management">Mine</em>
+                    </a>
                 </nav>
 
                 <div class="side-focus">
-                    <span class="side-focus-icon"><i class="bi bi-calculator"></i></span>
-                    <p class="side-focus-title">Fee &amp; payment analysis</p>
-                    <p class="side-focus-text">Early-bird 10% and corporate 5% discounts are calculated live and stored with every record.</p>
+                    <span class="side-focus-icon"><i class="bi bi-graph-up-arrow"></i></span>
+                    <p class="side-focus-title">Attendance percentage analysis</p>
+                    <p class="side-focus-text">Attendance rate = Present &divide; (Present + Absent + Excused) &times; 100. Pending records are excluded until decided, so standing stays accurate.</p>
                 </div>
 
                 <p class="side-foot">Scope 13 &middot; Training Department</p>
@@ -92,7 +92,7 @@
 
                 <footer class="app-footer">
                     <span>Seri Harmoni Convention and Leisure Centre Sdn. Bhd.</span>
-                    <span>Participant Record Management &middot; Scope 13</span>
+                    <span>Attendance Record Management &middot; Scope 13</span>
                 </footer>
             </div>
         </div>

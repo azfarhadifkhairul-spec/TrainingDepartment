@@ -34,9 +34,14 @@ namespace TrainingDepartment
             bool participantsActive = file == "participants.aspx"
                 || file == "participantform.aspx"
                 || file == "participantdetails.aspx";
+            bool attendanceActive = file == "attendance.aspx"
+                || file == "attendanceform.aspx"
+                || file == "attendancedetails.aspx"
+                || file == "attendanceanalysis.aspx";
 
             NavDashboard.Attributes["class"] = "side-link" + (dashboardActive ? " is-active" : string.Empty);
             NavParticipants.Attributes["class"] = "side-link" + (participantsActive ? " is-active" : string.Empty);
+            NavAttendance.Attributes["class"] = "side-link" + (attendanceActive ? " is-active" : string.Empty);
 
             if (dashboardActive)
             {
@@ -54,6 +59,15 @@ namespace TrainingDepartment
             else
             {
                 NavParticipants.Attributes.Remove("aria-current");
+            }
+
+            if (attendanceActive)
+            {
+                NavAttendance.Attributes["aria-current"] = "page";
+            }
+            else
+            {
+                NavAttendance.Attributes.Remove("aria-current");
             }
         }
 

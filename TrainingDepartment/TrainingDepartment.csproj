@@ -68,6 +68,10 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="App_Data\TrainingDepartment.sql" />
+    <Content Include="Attendance.aspx" />
+    <Content Include="AttendanceAnalysis.aspx" />
+    <Content Include="AttendanceDetails.aspx" />
+    <Content Include="AttendanceForm.aspx" />
     <Content Include="Content\bootstrap-icons.min.css" />
     <Content Include="Content\bootstrap.min.css" />
     <Content Include="Content\fonts\bootstrap-icons.woff" />
@@ -86,6 +90,7 @@
     <Content Include="ParticipantDetails.aspx" />
     <Content Include="ParticipantForm.aspx" />
     <Content Include="Participants.aspx" />
+    <Content Include="Scripts\attendance-form.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />
     <Content Include="Scripts\participant-form.js" />
     <Content Include="Scripts\site.js" />
@@ -93,6 +98,35 @@
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Attendance.aspx.cs">
+      <DependentUpon>Attendance.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Attendance.aspx.designer.cs">
+      <DependentUpon>Attendance.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AttendanceAnalysis.aspx.cs">
+      <DependentUpon>AttendanceAnalysis.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AttendanceAnalysis.aspx.designer.cs">
+      <DependentUpon>AttendanceAnalysis.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AttendanceDetails.aspx.cs">
+      <DependentUpon>AttendanceDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AttendanceDetails.aspx.designer.cs">
+      <DependentUpon>AttendanceDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AttendanceForm.aspx.cs">
+      <DependentUpon>AttendanceForm.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AttendanceForm.aspx.designer.cs">
+      <DependentUpon>AttendanceForm.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Data\AttendanceRepository.cs" />
     <Compile Include="Data\Database.cs" />
     <Compile Include="Data\DbInitializer.cs" />
     <Compile Include="Data\ParticipantRepository.cs" />
@@ -116,7 +150,9 @@
       <DependentUpon>index.aspx</DependentUpon>
     </Compile>
     <Compile Include="Infrastructure\Flash.cs" />
-    <Compile Include="Infrastructure\SecurePage.cs" />
+    <Compile Include="Infrastructure\SecurePage.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="Login.aspx.cs">
       <DependentUpon>Login.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -128,10 +164,17 @@
       <DependentUpon>Logout.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="Models\AttendanceAnalysisRow.cs" />
+    <Compile Include="Models\AttendanceDetailsModel.cs" />
+    <Compile Include="Models\AttendanceFilter.cs" />
+    <Compile Include="Models\AttendanceParticipantOption.cs" />
+    <Compile Include="Models\AttendanceRecord.cs" />
+    <Compile Include="Models\AttendanceSummary.cs" />
     <Compile Include="Models\DashboardStats.cs" />
     <Compile Include="Models\FeeQuote.cs" />
     <Compile Include="Models\Participant.cs" />
     <Compile Include="Models\ParticipantFilter.cs" />
+    <Compile Include="Models\SessionAttendanceRow.cs" />
     <Compile Include="Models\TrainingSession.cs" />
     <Compile Include="ParticipantDetails.aspx.cs">
       <DependentUpon>ParticipantDetails.aspx</DependentUpon>
@@ -155,6 +198,7 @@
       <DependentUpon>Participants.aspx</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Services\AttendanceCalculator.cs" />
     <Compile Include="Services\DomainRules.cs" />
     <Compile Include="Services\FeeCalculator.cs" />
     <Compile Include="Services\PasswordHasher.cs" />

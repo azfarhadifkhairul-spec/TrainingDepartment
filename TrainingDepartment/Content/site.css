@@ -3713,6 +3713,228 @@ textarea.form-control {
 }
 
 /* ----------------------------------------------------------------------------
+   Attendance Record Management: attendance rate, standing and analysis
+   ---------------------------------------------------------------------------- */
+
+.rate-good {
+    color: var(--success);
+}
+
+.rate-monitor {
+    color: var(--warning);
+}
+
+.rate-risk {
+    color: var(--danger);
+}
+
+.rate-none {
+    color: var(--muted);
+}
+
+.cell-strong.rate-good,
+.quote-row-net strong.rate-good,
+.profile-balance-value.rate-good {
+    color: var(--success);
+}
+
+.cell-strong.rate-monitor,
+.quote-row-net strong.rate-monitor,
+.profile-balance-value.rate-monitor {
+    color: var(--warning);
+}
+
+.cell-strong.rate-risk,
+.quote-row-net strong.rate-risk,
+.profile-balance-value.rate-risk {
+    color: var(--danger);
+}
+
+.cell-strong.rate-none,
+.quote-row-net strong.rate-none,
+.profile-balance-value.rate-none {
+    color: var(--muted);
+}
+
+/* Attendance form: label row with live character counter */
+
+.field-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.field-label-row .form-label {
+    margin-bottom: 0;
+}
+
+.char-count {
+    font-size: 0.66rem;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.char-count.is-limit {
+    color: var(--maroon-600);
+    font-weight: 600;
+}
+
+/* Attendance details: remarks, analysis lists and history */
+
+.att-remarks {
+    white-space: pre-line;
+}
+
+.att-summary > div > span {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.att-summary small {
+    font-size: 0.6rem;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--muted);
+}
+
+.att-summary .summary-payment-due small {
+    color: var(--maroon-800);
+}
+
+.att-history {
+    display: flex;
+    flex-direction: column;
+}
+
+.att-history-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 13px 24px;
+    border-bottom: 1px solid #F5E7E7;
+    color: var(--ink);
+    text-decoration: none;
+    transition: background 0.15s ease;
+}
+
+.att-history-row:last-child {
+    border-bottom: 0;
+}
+
+.att-history-row:hover {
+    background: #FFFAFA;
+    color: var(--ink);
+}
+
+.att-history-row.is-current {
+    background: #FFF4F4;
+    box-shadow: inset 3px 0 0 var(--maroon-600);
+}
+
+.att-history-row.is-current:hover {
+    background: #FFF0F0;
+}
+
+.att-history-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.att-history-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.att-history-copy strong {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.att-history-copy small {
+    max-width: 360px;
+    font-size: 0.67rem;
+    color: var(--muted);
+    line-height: 1.5;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.att-history-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    flex: 0 0 auto;
+    text-align: right;
+}
+
+.att-history-side strong {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+}
+
+.att-history-side small {
+    max-width: 200px;
+    font-size: 0.65rem;
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.att-history-row.is-current .att-history-side small {
+    color: var(--maroon-800);
+    font-weight: 600;
+}
+
+/* Attendance analysis report */
+
+.att-standing-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+}
+
+.border-top-soft {
+    border-top: 1px solid var(--line);
+}
+
+@media (max-width: 767.98px) {
+    .field-label-row {
+        flex-wrap: wrap;
+    }
+
+    .att-history-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 13px 18px;
+    }
+
+    .att-history-side {
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .att-history-copy small {
+        max-width: 100%;
+        white-space: normal;
+    }
+}
+
+/* ----------------------------------------------------------------------------
    Print (participant profile)
    ---------------------------------------------------------------------------- */
 
